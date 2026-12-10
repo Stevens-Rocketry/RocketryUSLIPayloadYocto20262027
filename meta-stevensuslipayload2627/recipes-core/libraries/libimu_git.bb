@@ -2,7 +2,7 @@ SUMMARY = "LSM6DS3TR-C IMU access library"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
-SRC_URI = "git://github.com/Stevens-Rocketry/LSM6DS3TR-C-rp4-library.git;protocol=https;branch=first-sample"
+SRC_URI = "git://github.com/Stevens-Rocketry/LSM6DS3TR-C-rp4-library.git;protocol=https;branch=main"
 #We prevent pushing to main without a PR so this is safe
 SRCREV = "${AUTOREV}"
 PV = "1.0+git"
