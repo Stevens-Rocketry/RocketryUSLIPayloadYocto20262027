@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Stevens Rocketry Payload <noreply@example.invalid>
+Date: Thu, 10 Dec 2026 02:08:51 +0000
+Subject: [PATCH] iio: imu: st_lsm6dsx: restore hw timestamp gain for
+ pattern-FIFO devices
+
+Commit 8abbf45fcda0 ("iio: st_lsm6dsx: Fixed calibrated timestamp
+calculation") replaced the global ST_LSM6DSX_TS_SENSITIVITY (25000 ns)
+with a per-device ts_sensitivity, but only set it for the three
+tagged-FIFO entries that have freq_fine. The LSM6DS3, LSM6DS3H and
+LSM6DSL/LSM6DSM/ISM330DLC/LSM6DS3TR-C entries were left at 0, so
+hw->ts_gain is 0 and every FIFO sample is stamped with ts_ref.
+
+Set ts_sensitivity = 25000 (25 us, TIMER_HR=1) for those entries,
+restoring the pre-8abbf45fcda0 behaviour. They have no freq_fine
+register, so no trim coefficient is needed.
+
+Fixes: 8abbf45fcda0 ("iio: st_lsm6dsx: Fixed calibrated timestamp calculation")
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CbqPhzPsDQXEAVyVD55scU
+Upstream-Status: Pending
+---
+ drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c b/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c
+index 28ebb27d892..152d0450913 100644
+--- a/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c
++++ b/drivers/iio/imu/st_lsm6dsx/st_lsm6dsx_core.c
+@@ -384,6 +384,7 @@ static const struct st_lsm6dsx_settings st_lsm6dsx_sensor_settings[] = {
+ 				.addr = 0x09,
+ 				.mask = GENMASK(5, 3),
+ 			},
++			.ts_sensitivity = 25000, /* 25us */
+ 		},
+ 		.event_settings = {
+ 			.wakeup_reg = {
+@@ -550,6 +551,7 @@ static const struct st_lsm6dsx_settings st_lsm6dsx_sensor_settings[] = {
+ 				.addr = 0x09,
+ 				.mask = GENMASK(5, 3),
+ 			},
++			.ts_sensitivity = 25000, /* 25us */
+ 		},
+ 		.event_settings = {
+ 			.wakeup_reg = {
+@@ -750,6 +752,7 @@ static const struct st_lsm6dsx_settings st_lsm6dsx_sensor_settings[] = {
+ 				.addr = 0x09,
+ 				.mask = GENMASK(5, 3),
+ 			},
++			.ts_sensitivity = 25000, /* 25us */
+ 		},
+ 		.shub_settings = {
+ 			.page_mux = {
+-- 
+2.43.0
+
