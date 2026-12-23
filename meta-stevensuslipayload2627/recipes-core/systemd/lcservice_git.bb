@@ -7,7 +7,7 @@ SRC_URI = "git://github.com/Stevens-Rocketry/USLI2027-Leg-Control-Service.git;pr
 SRCREV = "${AUTOREV}"
 PV = "1.0+git"
 
-DEPENDS = "systemd libimu"
+DEPENDS = "systemd libimu libpwm"
 
 inherit systemd
 SYSTEMD_SERVICE:${PN} = "legcontrol.service"
