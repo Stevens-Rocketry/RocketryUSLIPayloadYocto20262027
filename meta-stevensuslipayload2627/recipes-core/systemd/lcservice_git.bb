@@ -2,8 +2,7 @@ SUMMARY = "leg control service daemon"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
-SRC_URI = "git://github.com/Stevens-Rocketry/USLI2027-Leg-Control-Service.git;protocol=https;branch=initial-implementation"
-# Unprotected branch while testing: switch to branch=main once merged
+SRC_URI = "git://github.com/Stevens-Rocketry/USLI2027-Leg-Control-Service.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
 PV = "1.0+git"
 
